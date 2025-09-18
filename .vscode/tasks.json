@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create venv",
+      "type": "shell",
+      "command": "python -m venv .venv",
+      "problemMatcher": []
+    },
+    {
+      "label": "Select venv (Unix)",
+      "type": "shell",
+      "command": "source .venv/bin/activate",
+      "problemMatcher": []
+    },
+    {
+      "label": "Select venv (Windows)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\activate",
+      "problemMatcher": []
+    },
+    {
+      "label": "Install deps (pip)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m pip install -r requirements.txt",
+      "problemMatcher": []
+    }
+  ]
+}

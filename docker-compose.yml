@@ -1,0 +1,28 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - API_KEY=${API_KEY:-dev-key-123}
+      - SALES_URL=http://sales:5001
+      - FORECAST_URL=http://forecast:5002
+    depends_on:
+      - sales
+      - forecast
+
+  sales:
+    build:
+      context: .
+      dockerfile: Dockerfile.sales
+    ports:
+      - "5001:5001"
+
+  forecast:
+    build:
+      context: .
+      dockerfile: Dockerfile.forecast
+    ports:
+      - "5002:5002"
